@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify Tauri CLI
+        run: npx tauri --version
+
+      - name: Build and publish (Tauri NSIS)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tauriScript: npx tauri
+          tagName: v__VERSION__
+          releaseName: "噜噜能量屋 v__VERSION__"
+          releaseBody: |
+            **噜噜能量屋（LuluMeter）** 是一款水豚噜噜主题的 WorkBuddy 多账号积分与本地 DSH Token 消耗监控桌面应用。
+
+            ### 主要功能
+            - **WorkBuddy 多账号监控**：支持国内版（CN）与国际版（AI）OAuth 登录、桌面端凭证导入及自动续期，实时查看套餐余量、临期积分优先消耗榜与每日免费切片。
+            - **每日积分消耗趋势**：对接官方请求流水接口按日汇总近 30 天真实积分扣费与模型占比（无流水接口时自动降级本地快照差分）。
+            - **每日签到与后台调度**：支持国内版一键签到、定时自动签到与系统托盘驻留。
+            - **本地 DSH Token 与峰谷计费分析**：纯本地只读解析 `~/.dsh/sessions` 会话日志，展示每日 Token 消耗、KV 缓存命中率、按模型/项目排行及 DeepSeek 峰谷计费折算金额。
+          releaseDraft: false
+          prerelease: false
+          args: "--bundles nsis"
