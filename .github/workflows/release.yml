@@ -29,7 +29,7 @@ jobs:
           workspaces: src-tauri
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
 
       - name: Verify Tauri CLI
         run: npx tauri --version
