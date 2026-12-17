@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff9ef;
+  --content: #fff9ef;
+  --card: #ffffff;
+  --sidebar: #fff4e3;
+  --border: #d8c2a6;
+  --card-border: #ead9c3;
+  --foreground: #3a2618;
+  --muted-foreground: #7f6652;
+  --placeholder: #b39b86;
+  --primary: #f28426;
+  --primary-foreground: #ffffff;
+  --secondary: #fde8cd;
+  --secondary-foreground: #5a381e;
+  --accent: #fff1dc;
+  --link: #d96b14;
+  --success: #2ea46f;
+  --warning: #e58e1a;
+  --error: #e05252;
+  --chart-1: #5b9bd5;
+  --chart-2: #3cc18a;
+  --chart-3: #f59e3d;
+  --chart-4: #b28ce2;
+}
+
+[data-theme="dark"] {
+  --background: #231914;
+  --content: #231914;
+  --card: #2f221b;
+  --sidebar: #281d17;
+  --border: #5a4334;
+  --card-border: #483529;
+  --foreground: #fbf2e6;
+  --muted-foreground: #c4ab95;
+  --placeholder: #8e7460;
+  --primary: #f7973c;
+  --primary-foreground: #23160c;
+  --secondary: #433024;
+  --secondary-foreground: #fce8d2;
+  --accent: #3d2c22;
+  --link: #ffad60;
+  --success: #4cd495;
+  --warning: #f7b046;
+  --error: #f27474;
+  --chart-1: #6cb0ef;
+  --chart-2: #4bd89c;
+  --chart-3: #fba94f;
+  --chart-4: #c69ff5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.lulu-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.lulu-scrollbar::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+.lulu-scrollbar::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--card-border) 55%, transparent);
+  border-radius: 9999px;
+}
+.lulu-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+.lulu-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.lulu-bg {
+  background-color: var(--background);
+  background-image: radial-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.toy-card {
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  box-shadow: 0 5px 0 var(--border);
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.toy-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 var(--border);
+  border-color: var(--primary);
+}
+
+.toy-card-interactive:active {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: 0 2px 0 var(--border);
+}
+
+.lulu-sticker {
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--border) 75%, transparent));
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.toy-card-interactive:hover .lulu-sticker {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.bouncy-btn {
+  border: 2px solid var(--border);
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+}
+
+.bouncy-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 0 var(--border);
+}
+
+.bouncy-btn:active:not(:disabled) {
+  transform: translateY(3px) scale(0.94, 1.05);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.bouncy-btn-primary {
+  border: 2px solid color-mix(in srgb, var(--primary) 65%, var(--foreground));
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--primary) 65%, var(--foreground));
+}
+
+.bouncy-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--primary) 65%, var(--foreground));
+}
+
+.bouncy-btn-primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--primary) 65%, var(--foreground));
+}
+
+.tint-1 {
+  background-color: color-mix(in srgb, var(--chart-1) 14%, var(--card));
+}
+.tint-2 {
+  background-color: color-mix(in srgb, var(--chart-2) 14%, var(--card));
+}
+.tint-3 {
+  background-color: color-mix(in srgb, var(--chart-3) 14%, var(--card));
+}
+.tint-4 {
+  background-color: color-mix(in srgb, var(--chart-4) 14%, var(--card));
+}
+.tint-err {
+  background-color: color-mix(in srgb, var(--error) 14%, var(--card));
+}
+
+@keyframes springPopIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+  62% { opacity: 1; transform: translateY(-4px) scale(1.025); }
+  82% { transform: translateY(2px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.anim-pop {
+  animation: springPopIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes heroBounceHop {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(6px) scale(1.15, 0.84); }
+  48% { transform: translateY(-20px) scale(0.93, 1.1) rotate(-3deg); }
+  72% { transform: translateY(4px) scale(1.07, 0.94) rotate(2deg); }
+  88% { transform: translateY(-4px) scale(0.98, 1.02); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+}
+
+.anim-hero-hop {
+  animation: heroBounceHop 0.68s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+.anim-float {
+  animation: floatBob 3.4s ease-in-out infinite;
+}
+
+@keyframes stampSlam {
+  0% { opacity: 0; transform: scale(2.2) rotate(-22deg); }
+  58% { opacity: 1; transform: scale(0.92) rotate(-4deg); }
+  78% { transform: scale(1.06) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+.anim-stamp {
+  animation: stampSlam 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes wiggleBadge {
+  0%, 82%, 100% { transform: rotate(0deg) scale(1); }
+  86% { transform: rotate(-10deg) scale(1.1); }
+  90% { transform: rotate(10deg) scale(1.1); }
+  94% { transform: rotate(-6deg) scale(1.05); }
+}
+
+.anim-wiggle {
+  animation: wiggleBadge 3.5s ease-in-out infinite;
+}
+
+.spark-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease-out;
+}
